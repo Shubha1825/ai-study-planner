@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner — Shubha T E</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+        <span class="logo-text">StudyPlanner</span>
+      </div>
+      <p class="logo-sub">Built by Shubha T E · Presidency University</p>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">✦ Powered by Google Gemini AI</div>
+    <h1 class="hero-title">
+      Stop guessing.<br/>
+      Get a <span class="highlight">real study plan</span><br/>
+      for your exam.
+    </h1>
+    <p class="hero-sub">
+      Enter your subject and exam date — Gemini AI builds a complete
+      day-by-day schedule with specific tasks, so you always know
+      exactly what to study next.
+    </p>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main-container">
+
+    <!-- FORM -->
+    <div class="form-card">
+      <h2 class="form-title">Tell me about your exam</h2>
+
+      <div class="form-group">
+        <label for="subject">Subject / Topic</label>
+        <input type="text" id="subject" placeholder="e.g. Data Structures, Python, DBMS, Operating Systems" />
+      </div>
+
+      <div class="form-group">
+        <label for="syllabus">Key topics to cover <span class="optional">(optional)</span></label>
+        <textarea id="syllabus" rows="3" placeholder="e.g. Arrays, LinkedList, Trees, Graphs, Sorting, Dynamic Programming..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="examDate">Exam date</label>
+          <input type="date" id="examDate" />
+        </div>
+        <div class="form-group">
+          <label for="hoursPerDay">Study hours per day</label>
+          <select id="hoursPerDay">
+            <option value="1">1 hour/day</option>
+            <option value="2" selected>2 hours/day</option>
+            <option value="3">3 hours/day</option>
+            <option value="4">4 hours/day</option>
+            <option value="5">5 hours/day</option>
+            <option value="6">6 hours/day</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Your current level</label>
+        <div class="level-options">
+          <div class="level-btn active" onclick="setLevel(this,'Beginner')">🌱 Beginner</div>
+          <div class="level-btn" onclick="setLevel(this,'Intermediate')">⚡ Intermediate</div>
+          <div class="level-btn" onclick="setLevel(this,'Advanced')">🔥 Advanced</div>
+        </div>
+        <input type="hidden" id="level" value="Beginner"/>
+      </div>
+
+      <button class="generate-btn" id="generateBtn" onclick="generatePlan()">
+        <span id="btn-text">Generate My Study Plan →</span>
+        <span id="btn-loader" class="btn-loader hidden">
+          <span class="spinner"></span> Generating your plan...
+        </span>
+      </button>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="output-card hidden" id="outputCard">
+      <div class="output-header">
+        <div>
+          <h2 class="output-title" id="outputTitle">Your Study Plan</h2>
+          <p class="output-meta" id="outputMeta"></p>
+        </div>
+        <button class="copy-plan-btn" onclick="copyPlan()">Copy plan</button>
+      </div>
+      <div class="output-body" id="outputBody"></div>
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-card hidden" id="errorCard">
+      <span class="error-icon">⚠️</span>
+      <div>
+        <div class="error-title">Something went wrong</div>
+        <div class="error-msg" id="errorMsg"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with ♥ by <span class="footer-name">Shubha T E</span> · CS @ Presidency University · Powered by Gemini AI</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
